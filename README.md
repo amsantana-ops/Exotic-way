@@ -1,2 +1,5 @@
+# Tienda Online-
+# Nombre: Addy Santana
 # Exotic-way
-Este desarrollo web, contiene el html, css y js de una tienda online de venta de muebles exóticos
+
+Este desarrollo puede ser utilizado siempre y cuando se cite al autor
