@@ -1,3 +1,4 @@
+
 <!--Nombre: Addy Santana -->
 <!--Asignatura: Programación de Apps y desarrollo web-->
 <!--==============================================================================================-->
@@ -8,21 +9,26 @@
                                     <!--Fecha: 04 de Diciembre del 2026-->
 <!--==============================================================================================-->
 <!DOCTYPE html>
-<html lang="es" >
+<html lang="es">
 <head>
     <!--Meta datos-->
     <meta charset="UTF-8">
-  <meta name="description" content="Desarrollo web de una tienda online de muebles">
-  <meta name="author" content="Addy Santana">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Desarrollo web de una tienda online de muebles">
+    <meta name="author" content="Addy Santana">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Exotic-Way</title>
+    <title>Exotic-Way</title>
 
-<!--Enlaces para el tipo de letra-->
+    <!--Enlaces para el tipo de letra-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!--ENLACE PARA EL ESTILO, el style.css-->
-<link rel="stylesheet" href="css/style.css"> 
-
+    <!--ENLACE PARA EL ESTILO DEL ICONO-->
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!--ENLACE PARA EL ESTILO, el style.css-->
+    <link rel="stylesheet" href="css/style.css">
 
 </head>
 
@@ -30,145 +36,178 @@
 <body>
 
 <!--Encabezado y barra de navegación-->
- <header class="site-header" id="inicio-Exotic-Way">
-   
+<header class="site-header" id="inicio-Exotic-Way">
+
     <!--AQUÍ VA EL LOGO DE MI NEGOCIO-->
-<div class="container header-Exotic-Way">
-      <a href="#inicio" class="logo-Exotic-Way">
-        <img src="img/logo-exotic.png" alt="Logo de Exotic-Way">
-      </a>
+    <div class="container header-Exotic-Way">
+        <a href="#inicio" class="logo-Exotic-Way">
+            <img src="img/logo-exotic.png" alt="Logo de Exotic-Way">
+        </a>
 
-<!--AQUÍ VAN LAS OPCIONES DE NAVEGACIÓN-->
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a class="main-nav__link" href="#inicio">Inicio</a>
-      <a class="main-nav__link" href="#productos">Productos</a>
-      <a class="main-nav__link" href="#contacto">Contacto</a>
-    </nav>
+        <!--AQUÍ VAN LAS OPCIONES DE NAVEGACIÓN-->
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a class="main-nav__link" href="#inicio">Inicio</a>
+            <a class="main-nav__link" href="#galeria">Productos</a>
+            <a class="main-nav__link" href="#contacto">Contacto</a>
+        </nav>
 
-
-    <!-- MODAL para pantallas pequeñas -->
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
-      <span class="menu-toggle__line"></span>
-      <span class="menu-toggle__line"></span>
-    </button>
+        <!-- MODAL para pantallas pequeñas -->
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+        </button>
     </div>
-  </header>
+</header>
 
-  <!-- Menú desplegable móvil. para el modal. -->
-  <nav class="mobile-nav" id="menu-principal" aria-label="Menú móvil" hidden>
+<!-- Menú desplegable móvil. para el modal. -->
+<nav class="mobile-nav" id="menu-principal" aria-label="Menú móvil" hidden>
     <a href="#inicio">Inicio</a>
-    <a href="#productos">Productos</a>
+    <a href="#galeria">Productos</a>
     <a href="#contacto">Contacto</a>
-  </nav>
+</nav>
 
-  <!--=========================SECCIÓN PRINCIPAL==========================-->
+<!--=========================SECCIÓN PRINCIPAL==========================-->
 <!--hero:-->
 <main>
-<!--sección de inicio del hero-->
-<section class="intro" aria-labelledby="intro-title" id="inicio">
-      <h1 class="intro-title" id="intro-title">DEFY<br><span>THE FORM</span></h1>
-      <p class="intro-description">Where art meets function. A new perspective on shape, space and design.</p>
+    <!--sección de inicio del hero-->
+    <section class="intro" aria-labelledby="intro-title" id="inicio">
+        <h1 class="intro-title" id="intro-title">DEFY<br><span>THE FORM</span></h1>
+        <p class="intro-description">Where art meets function. A new perspective on shape, space and design.</p>
     </section>
 
-<!--sección del hero: viedo y las dos imágenes-->
- <section class="gallery" id="galeria" aria-label="Galería principal">
-<!--Aquí va el video y las dos imágenes-->
+    <!--sección del hero: viedo y las dos imágenes-->
+    <section class="gallery" id="galeria" aria-label="Galería principal">
+        <!--Aquí va el video y las dos imágenes-->
 
+        <!--  IMAGEN 1-->
+        <article class="media-card">
+            <!-- Reemplaza trayectoria.jpg por el nombre de tu fotografía. -->
+            <img
+                class="media-card__media media-card__image"
+                src="img/portada1.jpg"
+                alt="Mueble de diseño experimental de Exotic-Way"
+                loading="lazy">
 
-<!--  IMAGEN 1-->
-    <article class="media-card"> 
-        <!-- Reemplaza trayectoria.jpg por el nombre de tu fotografía. -->
-<img
-          class="media-card__media media-card__image"
-          src="img/portada1.jpg"
-          alt="Foto portada 1"
-          loading="lazy">
+            <div class="media-card__shade" aria-hidden="true"></div>
 
+            <div class="media-card__content">
+                <p class="media-card__number">EXOTIC-WAY</p>
+                <h2 class="media-card__title">Rethink<br>The Ordinary</h2>
+                <a class="media-card__link" href="#contacto">Conocer más <span aria-hidden="true">↗</span></a>
+            </div>
+        </article>
 
+        <!--VIDEO-->
+        <article class="media-card media-cardvideo" data-video-card>
+            <!-- Sustituye el archivo de video por el tuyo. Se recomienda MP4  -->
+            <video
+                class="media-card__media media-card-video"
+                data-hover-video
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="img/portada1.jpg"
+                aria-label="Video de presentación">
+                <source src="img/hero.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+            </video>
 
+            <!-- Capa oscura que permite leer el texto sobre el video -->
+            <div class="media-card__shade" aria-hidden="true"></div>
 
-        <div class="media-card__shade" aria-hidden="true"></div>
+            <!-- Texto que aparece sobre el panel -->
+            <div class="media-card__content">
+                <p class="media-card__number">DESCUBRE</p>
+                <h2 class="media-card__title">MÁS ALLÁ<br>DE LAS FORMAS</h2>
+                <a class="media-card__link" href="#contacto">Descubrir <span aria-hidden="true">↗</span></a>
+            </div>
 
+            <!-- Control visible en pantallas táctiles y accesible con teclado -->
+            <button class="video-toggle" type="button" data-video-toggle aria-label="Reproducir video" aria-pressed="false">
+                <span class="video-toggle__icon" data-toggle-icon aria-hidden="true">▶</span>
+                <span class="video-toggle__text" data-toggle-text>Reproducir video</span>
+            </button>
+        </article>
 
+        <!--====IMAGEN 2====-->
+        <article class="media-card">
+            <!-- Reemplaza proyectos.jpg por el nombre de tu fotografía. -->
+            <img
+                class="media-card__media media-card__image"
+                src="img/portada2.png"
+                alt="Colección de muebles de Exotic-Way"
+                loading="lazy">
 
+            <div class="media-card__shade" aria-hidden="true"></div>
 
-        <div class="media-card__content">
-          <p class="media-card__number"> Exotic-Way</p>
-          <h2 class="media-card__title">Rethink<br>The Ordinary</h2>
-          <a class="media-card__link" href="#contacto">Conocer más <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <!--VIDEO-->
-<article class="media-card media-cardvideo" data-video-card>
-        <!-- Sustituye el archivo de video por el tuyo. Se recomienda MP4  -->
-        <video
-          class="media-card media-card-video"
-          data-hover-video
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="img/hero.mp4"
-          aria-label="Video de presentación">
-          <source src="img/hero.mp4" type="video/mp4">
-          Tu navegador no puede reproducir este video.
-        </video>
-
-
-
-
-        <!-- Capa oscura que permite leer el texto sobre el video -->
-        <div class="media-card__shade" aria-hidden="true"></div>
-
-
-
-
-        <!-- Texto que aparece sobre el panel -->
-        <div class="media-card__content">
-          <p class="media-card__number"> DESCUBRE</p>
-          <h2 class="media-card__title">MÁS ALLÁ<br>DE LAS FORMAS</h2>
-          <a class="media-card__link" href="#contacto">Descubrir <span aria-hidden="true">↗</span></a>
-        </div>
-
-
-
-
-        <!-- Control visible en pantallas táctiles y accesible con teclado -->
-        <button class="video-toggle" type="button" data-video-toggle aria-label="Reproducir video" aria-pressed="false">
-          <span class="video-toggle__icon" data-toggle-icon aria-hidden="true">▶</span>
-          <span class="video-toggle__text" data-toggle-text>Reproducir video</span>
-        </button>
-      </article>    
-
-<!--====IMAGEN 2====-->
- <article class="media-card">
-        <!-- Reemplaza proyectos.jpg por el nombre de tu fotografía. -->
-        <img
-          class="media-card__media media-card__image"
-          src="img/portada2.png"
-          alt="Portada 2"
-          loading="lazy">
-
-
-
-
-        <div class="media-card__shade" aria-hidden="true"></div>
-
-
-
-
-        <div class="media-card__content">
-          <p class="media-card__number">03 / PROYECTOS</p>
-          <h2 class="media-card__title">IDEAS QUE<br>INSPIRAN</h2>
-          <a class="media-card__link" href="#contacto">Ver Productos <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
- </section>
-
+            <div class="media-card__content">
+                <p class="media-card__number">03 / PROYECTOS</p>
+                <h2 class="media-card__title">IDEAS QUE<br>INSPIRAN</h2>
+                <a class="media-card__link" href="#contacto">Ver Productos <span aria-hidden="true">↗</span></a>
+            </div>
+        </article>
+    </section>
 </main>
 
-<script src="js/script.js"></script>
+<!--==================SECCIÓN FOOTER=======================-->
+<footer class="footer-Exotic-Way">
+    <!--logo del footer-->
+    <div class="container footer-grid">
+        <!-- Logo -->
+        <div class="footer-logo">
+            <img src="img/logo-exotic.png" alt="logo Exotic-Way" width="99" height="99"/>
+        </div>
 
+        <!-- Enlaces -->
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>IDEAS</h4>
+                <ul>
+                    <li><a href="#">Concepto</a></li> <!--pendiente enlazar con mi menú pdf-->
+                    <li><a href="#galeria">Productos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Sucursales</h4>
+                <ul>
+                    <li><a href="https://maps.app.goo.gl/S8gD9JiKmgoSZ2UP6" target="_blank" rel="noopener noreferrer">Satélite</a></li>
+                    <li><a href="#donar">Polanco</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>QUIÉNES SOMOS</h4>
+                <ul>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#impacto">Historia</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Redes sociales -->
+    <div class="footer-social">
+        <div class="container social-icons">
+            <a href="https://www.tiktok.com/@adddsoyyo?_r=1&_t=ZS-9BjFClJCQ1U" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/addy.saaa?jplx=azJqbjIzbnJjYnlx" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@adddsoyyo" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/in/addy-montserrat-santana-aguilar-9b5489442/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://x.com/adddreamm?s=11&t=lg1M_DpUy5KCQwdHrvCGWg" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+    </div>
+
+    <!--copyright de la página-->
+    <div class="footer-bottom">
+        <div class="container">&copy; <span id="anio"></span> Derechos Reservados</div>
+    </div>
+</footer>
+
+<!--Enlace el js de los iconos-->
+<script src="https://kit.fontawesome.com/a2b5e6b6a7.js" crossorigin="anonymous"></script>
+
+<!--Enlaces externos del js de mi página-->
+<script src="js/script.js"></script>
 </body>
 </html>

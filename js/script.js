@@ -1,30 +1,66 @@
+
 // inicialiar para los iconos de lucide //
 
-
-
-
-         // testimonio activo del carrusel
-
+// testimonio activo del carrusel
 
 document.addEventListener("DOMContentLoaded", () => {
-  // inicializar íconos de Lucide
-  if (window.lucide) {
-    lucide.createIcons();
-  }});
+    // inicializar íconos de Lucide
+    if (window.lucide) {
+        lucide.createIcons();
+    }
 
+    // Actualizar año del footer
+    const anio = document.getElementById("anio");
+    if (anio) {
+        anio.textContent = new Date().getFullYear();
+    }
 
-  // reproducir video
+    // Menú desplegable para pantallas pequeñas
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mobileNav = document.querySelector(".mobile-nav");
+
+    if (menuToggle && mobileNav) {
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Abrir menú" : "Cerrar menú"
+            );
+
+            menuToggle.classList.toggle("is-open", !isOpen);
+            mobileNav.hidden = isOpen;
+        });
+
+        // Cerrar el menú al seleccionar una opción
+        mobileNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                mobileNav.hidden = true;
+                menuToggle.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Abrir menú");
+            });
+        });
+
+        // Cerrar el menú con la tecla Escape
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !mobileNav.hidden) {
+                mobileNav.hidden = true;
+                menuToggle.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Abrir menú");
+            }
+        });
+    }
+});
+
+// reproducir video
 // Selecciona todas las tarjetas que contienen un video.
 const videoCards = document.querySelectorAll('[data-video-card]');
 
-
-
-
 // Detecta si el dispositivo dispone de ratón/trackpad y puede usar hover.
 const hoverAvailable = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-
-
 
 /**
 Actualiza el texto, el icono y los atributos accesibles del botón.
@@ -32,33 +68,21 @@ Actualiza el texto, el icono y los atributos accesibles del botón.
 @param {boolean} isPlaying - Indica si el video se está reproduciendo.
  */
 function updateVideoButton(card, isPlaying) {
-  const toggleButton = card.querySelector('[data-video-toggle]');
-  const toggleText = card.querySelector('[data-toggle-text]');
-  const toggleIcon = card.querySelector('[data-toggle-icon]');
+    const toggleButton = card.querySelector('[data-video-toggle]');
+    const toggleText = card.querySelector('[data-toggle-text]');
+    const toggleIcon = card.querySelector('[data-toggle-icon]');
 
+    if (!toggleButton || !toggleText || !toggleIcon) return;
 
+    toggleButton.setAttribute('aria-pressed', String(isPlaying));
+    toggleButton.setAttribute(
+        'aria-label',
+        isPlaying ? 'Pausar video' : 'Reproducir video'
+    );
 
-
-  if (!toggleButton || !toggleText || !toggleIcon) return;
-
-
-
-
-  toggleButton.setAttribute('aria-pressed', String(isPlaying));
-  toggleButton.setAttribute(
-    'aria-label',
-    isPlaying ? 'Pausar video' : 'Reproducir video'
-  );
-
-
-
-
-  toggleText.textContent = isPlaying ? 'Pausar video' : 'Reproducir video';
-  toggleIcon.textContent = isPlaying ? 'Ⅱ' : '▶';
+    toggleText.textContent = isPlaying ? 'Pausar video' : 'Reproducir video';
+    toggleIcon.textContent = isPlaying ? 'Ⅱ' : '▶';
 }
-
-
-
 
 /**
 Reproduce el video de una tarjeta.
@@ -67,123 +91,87 @@ bloquea la reproducción automática.
 @param {HTMLElement} card - Tarjeta del video.
  */
 async function playCardVideo(card) {
-  const video = card.querySelector('[data-hover-video]');
-  if (!video) return;
+    const video = card.querySelector('[data-hover-video]');
+    if (!video) return;
 
-
-
-
-  try {
-    // El video está silenciado para permitir la reproducción automática.
-    video.muted = true;
-    await video.play();
-    card.classList.add('is-playing');
-    updateVideoButton(card, true);
-  } catch (error) {
-    // Si el navegador no permite reproducirlo, se conserva el estado visual.
-    console.warn('No se pudo iniciar el video:', error);
-    updateVideoButton(card, false);
-  }
+    try {
+        // El video está silenciado para permitir la reproducción automática.
+        video.muted = true;
+        await video.play();
+        card.classList.add('is-playing');
+        updateVideoButton(card, true);
+    } catch (error) {
+        // Si el navegador no permite reproducirlo, se conserva el estado visual.
+        console.warn('No se pudo iniciar el video:', error);
+        updateVideoButton(card, false);
+    }
 }
-
-
-
 
 /**
 Pausa el video y lo devuelve al primer fotograma.
 @param {HTMLElement} card - Tarjeta del video.
  */
 function pauseCardVideo(card) {
-  const video = card.querySelector('[data-hover-video]');
-  if (!video) return;
+    const video = card.querySelector('[data-hover-video]');
+    if (!video) return;
 
+    video.pause();
 
+    // Volver al inicio permite que el video arranque desde el principio
+    // cada vez que el usuario vuelva a pasar el cursor por encima.
+    try {
+        video.currentTime = 0;
+    } catch (error) {
+        // Algunos navegadores pueden no permitir cambiar currentTime antes
+        // de que los metadatos del video estén disponibles.
+    }
 
-
-  video.pause();
-
-
-
-
-  // Volver al inicio permite que el video arranque desde el principio
-  // cada vez que el usuario vuelva a pasar el cursor por encima.
-  try {
-    video.currentTime = 0;
-  } catch (error) {
-    // Algunos navegadores pueden no permitir cambiar currentTime antes
-    // de que los metadatos del video estén disponibles.
-  }
-
-
-
-
-  card.classList.remove('is-playing');
-  updateVideoButton(card, false);
+    card.classList.remove('is-playing');
+    updateVideoButton(card, false);
 }
-
-
-
 
 // Configuración individual de cada tarjeta de video.
 videoCards.forEach((card) => {
-  const video = card.querySelector('[data-hover-video]');
-  const toggleButton = card.querySelector('[data-video-toggle]');
+    const video = card.querySelector('[data-hover-video]');
+    const toggleButton = card.querySelector('[data-video-toggle]');
 
+    if (!video) return;
 
+    // Estado inicial del botón.
+    updateVideoButton(card, false);
 
-
-  if (!video) return;
-
-
-
-
-  // Estado inicial del botón.
-  updateVideoButton(card, false);
-
-
-
-
-  // En computadoras: comenzar al entrar con el cursor.
-  card.addEventListener('pointerenter', (event) => {
-    if (hoverAvailable.matches && event.pointerType === 'mouse') {
-      playCardVideo(card);
-    }
-  });
-
-
-
-
-  // En computadoras: pausar al salir de la tarjeta.
-  card.addEventListener('pointerleave', (event) => {
-    if (hoverAvailable.matches && event.pointerType === 'mouse') {
-      pauseCardVideo(card);
-    }
-  });
-
-
-
-
-  // En celular/tablet: el botón permite iniciar y pausar el video con un toque.
-  if (toggleButton) {
-    toggleButton.addEventListener('click', () => {
-      if (video.paused) {
-        playCardVideo(card);
-      } else {
-        video.pause();
-        card.classList.remove('is-playing');
-        updateVideoButton(card, false);
-      }
+    // En computadoras: comenzar al entrar con el cursor.
+    card.addEventListener('pointerenter', (event) => {
+        if (hoverAvailable.matches && event.pointerType === 'mouse') {
+            playCardVideo(card);
+        }
     });
-  }
 
+    // En computadoras: pausar al salir de la tarjeta.
+    card.addEventListener('pointerleave', (event) => {
+        if (hoverAvailable.matches && event.pointerType === 'mouse') {
+            pauseCardVideo(card);
+        }
+    });
 
-
-
-  // Si el video termina por alguna razón, sincroniza el control.
-  video.addEventListener('pause', () => {
-    if (video.currentTime > 0 && !hoverAvailable.matches) {
-      card.classList.remove('is-playing');
-      updateVideoButton(card, false);
+    // En celular/tablet: el botón permite iniciar y pausar el video con un toque.
+    if (toggleButton) {
+        toggleButton.addEventListener('click', () => {
+            if (video.paused) {
+                playCardVideo(card);
+            } else {
+                video.pause();
+                card.classList.remove('is-playing');
+                updateVideoButton(card, false);
+            }
+        });
     }
-  });
+
+    // Si el video termina por alguna razón, sincroniza el control.
+    video.addEventListener('pause', () => {
+        if (video.currentTime > 0 && !hoverAvailable.matches) {
+            card.classList.remove('is-playing');
+            updateVideoButton(card, false);
+        }
+    });
 });
