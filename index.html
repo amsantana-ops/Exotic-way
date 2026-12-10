@@ -147,7 +147,59 @@
                 <a class="media-card__link" href="#contacto">Ver Productos <span aria-hidden="true">↗</span></a>
             </div>
         </article>
+
     </section>
+
+<!--SECCIÓN PARA SELECCIONAR LOS PRODUCTOS-->
+
+<div class="category-bar" role="tablist" aria-label="Categorías de productos">
+
+  <button class="category-pill is-active" type="button"
+    data-category="todos" role="tab" aria-selected="true">
+    <i class="fa-solid fa-border-all" aria-hidden="true"></i> Todos
+  </button>
+
+  <button class="category-pill" type="button"
+    data-category="sillas" role="tab" aria-selected="false">
+    <i class="fa-solid fa-chair" aria-hidden="true"></i> Sillas
+  </button>
+
+  <button class="category-pill" type="button"
+    data-category="mesas" role="tab" aria-selected="false">
+    <i class="fa-solid fa-table" aria-hidden="true"></i> Mesas
+  </button>
+
+  <button class="category-pill" type="button"
+    data-category="iluminacion" role="tab" aria-selected="false">
+    <i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Iluminación
+  </button>
+
+  <button class="category-pill" type="button"
+    data-category="especiales" role="tab" aria-selected="false">
+    <i class="fa-solid fa-shapes" aria-hidden="true"></i> Piezas especiales
+  </button>
+
+</div>
+
+
+<!--Sección para el carrito de compras-->
+
+
+<!--Sección para las promociones, ofertas o noticias-->
+<section id="contacto" class="newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <h2>¡Explora lo extraordinario!</h2>
+          <p>Descubre nuevas colecciones, diseños exclusivos, promociones especiales e inspiración para tus espacios.</p>
+        </div>
+        <form id="subscribeForm" class="subscribe-form" novalidate>
+          <input id="email" type="email" placeholder="Tu correo electrónico" required />
+          <button class="btn-promo" type="submit">Descubrir</button>
+        </form>
+        <div id="formMessage" class="form-message"></div>
+      </div>
+    </section>
+
 </main>
 
 <!--==================SECCIÓN FOOTER=======================-->

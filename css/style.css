@@ -381,6 +381,107 @@ body {
     display: inline-flex;
 }
 
+/*Configuración de la barra para seleccionar los productos*/
+.category-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  margin-bottom: 2.5rem;
+  background: var(--ivory);
+  border: 1px solid rgba(180, 154, 122, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(41, 35, 41, 0.08);
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--deepcharcoal);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.category-pill:hover {
+  background: var(--warmtaupe);
+  color: var(--deepcharcoal);
+}
+
+.category-pill.is-active {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+
+/*---------Promociones, ofertas, noticias, etc--------*/
+.newsletter {
+  padding: 2rem 0;
+  background: linear-gradient(
+    90deg,
+    var(--warmtaupe) 0%,
+    var(--deepcharcoal) 100%
+  );
+  color: var(--ivory);
+}
+
+.newsletter-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.subscribe-form input {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--warmtaupe);
+  outline: none;
+  background-color: var(--ivory);
+  color: var(--deepcharcoal);
+}
+
+.subscribe-form input::placeholder {
+  color: #6F6862;
+}
+
+.form-message {
+  margin-top: 0.6rem;
+  color: var(--ivory);
+}
+
+.btn-promo {
+  background: var(--burgundy);
+  color: var(--ivory);
+  border-radius:8px;
+  border:none;
+  display:inline-block;
+  padding:0.75rem 1.5rem;
+  font-size:0.875rem;
+  font-weight:380rem;
+}
+
+.btn-promo:hover {
+  background: var(--ivory);
+  color: var(--burgundy);
+}
+
+
 /* === FOOTER === */
 .footer-Exotic-Way {
     background: var(--ivory);
