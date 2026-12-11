@@ -1,16 +1,27 @@
 
 <!--Nombre: Addy Santana -->
+
 <!--Asignatura: Programación de Apps y desarrollo web-->
+
 <!--==============================================================================================-->
+
                                         <!--ENTREGABLE 4 Y 5-->
+
 <!--==============================================================================================-->
+
                                         <!--ENTREGABLE 4-->
+
 <!--==============================================================================================-->
+
                                     <!--Fecha: 04 de Diciembre del 2026-->
+
 <!--==============================================================================================-->
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <!--Meta datos-->
     <meta charset="UTF-8">
     <meta name="description" content="Desarrollo web de una tienda online de muebles">
@@ -27,6 +38,7 @@
     <!--ENLACE PARA EL ESTILO DEL ICONO-->
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
     <!--ENLACE PARA EL ESTILO, el style.css-->
     <link rel="stylesheet" href="css/style.css">
 
@@ -47,40 +59,72 @@
         <!--AQUÍ VAN LAS OPCIONES DE NAVEGACIÓN-->
         <nav class="main-nav" aria-label="Navegación principal">
             <a class="main-nav__link" href="#inicio">Inicio</a>
-            <a class="main-nav__link" href="#galeria">Productos</a>
+            <a class="main-nav__link" href="#productos">Productos</a>
             <a class="main-nav__link" href="#contacto">Contacto</a>
         </nav>
 
-        <!-- MODAL para pantallas pequeñas -->
-        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
-            <span class="menu-toggle__line"></span>
-            <span class="menu-toggle__line"></span>
-        </button>
+        <!--icono carrito de compras-->
+        <div class="header-carry">
+
+            <button class="cart-trigger" id="cart-trigger" type="button"
+                aria-label="Abrir carrito de compras"
+                aria-expanded="false"
+                aria-controls="cart-drawer">
+
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span class="cart-trigger__label">Carrito</span>
+                <span class="cart-trigger__count" id="cart-count">0</span>
+
+            </button>
+
+            <!-- MODAL para pantallas pequeñas -->
+            <button class="menu-toggle" type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="menu-principal">
+
+                <span class="menu-toggle__line"></span>
+                <span class="menu-toggle__line"></span>
+
+            </button>
+
+        </div>
     </div>
 </header>
 
 <!-- Menú desplegable móvil. para el modal. -->
 <nav class="mobile-nav" id="menu-principal" aria-label="Menú móvil" hidden>
     <a href="#inicio">Inicio</a>
-    <a href="#galeria">Productos</a>
+    <a href="#productos">Productos</a>
     <a href="#contacto">Contacto</a>
 </nav>
 
 <!--=========================SECCIÓN PRINCIPAL==========================-->
+
 <!--hero:-->
 <main>
+
     <!--sección de inicio del hero-->
     <section class="intro" aria-labelledby="intro-title" id="inicio">
-        <h1 class="intro-title" id="intro-title">DEFY<br><span>THE FORM</span></h1>
-        <p class="intro-description">Where art meets function. A new perspective on shape, space and design.</p>
+
+        <h1 class="intro-title" id="intro-title">
+            DEFY<br><span>THE FORM</span>
+        </h1>
+
+        <p class="intro-description">
+            Where art meets function. A new perspective on shape, space and design.
+        </p>
+
     </section>
 
-    <!--sección del hero: viedo y las dos imágenes-->
+    <!--sección del hero: video y las dos imágenes-->
     <section class="gallery" id="galeria" aria-label="Galería principal">
+
         <!--Aquí va el video y las dos imágenes-->
 
         <!--  IMAGEN 1-->
         <article class="media-card">
+
             <!-- Reemplaza trayectoria.jpg por el nombre de tu fotografía. -->
             <img
                 class="media-card__media media-card__image"
@@ -93,13 +137,17 @@
             <div class="media-card__content">
                 <p class="media-card__number">EXOTIC-WAY</p>
                 <h2 class="media-card__title">Rethink<br>The Ordinary</h2>
-                <a class="media-card__link" href="#contacto">Conocer más <span aria-hidden="true">↗</span></a>
+                <a class="media-card__link" href="#contacto">
+                    Conocer más <span aria-hidden="true">↗</span>
+                </a>
             </div>
+
         </article>
 
         <!--VIDEO-->
         <article class="media-card media-cardvideo" data-video-card>
-            <!-- Sustituye el archivo de video por el tuyo. Se recomienda MP4  -->
+
+            <!-- Sustituye el archivo de video por el tuyo. Se recomienda MP4 -->
             <video
                 class="media-card__media media-card-video"
                 data-hover-video
@@ -109,8 +157,10 @@
                 preload="metadata"
                 poster="img/portada1.jpg"
                 aria-label="Video de presentación">
+
                 <source src="img/hero.mp4" type="video/mp4">
                 Tu navegador no puede reproducir este video.
+
             </video>
 
             <!-- Capa oscura que permite leer el texto sobre el video -->
@@ -120,18 +170,28 @@
             <div class="media-card__content">
                 <p class="media-card__number">DESCUBRE</p>
                 <h2 class="media-card__title">MÁS ALLÁ<br>DE LAS FORMAS</h2>
-                <a class="media-card__link" href="#contacto">Descubrir <span aria-hidden="true">↗</span></a>
+
+                <a class="media-card__link" href="#contacto">
+                    Descubrir <span aria-hidden="true">↗</span>
+                </a>
             </div>
 
             <!-- Control visible en pantallas táctiles y accesible con teclado -->
-            <button class="video-toggle" type="button" data-video-toggle aria-label="Reproducir video" aria-pressed="false">
+            <button class="video-toggle" type="button"
+                data-video-toggle
+                aria-label="Reproducir video"
+                aria-pressed="false">
+
                 <span class="video-toggle__icon" data-toggle-icon aria-hidden="true">▶</span>
                 <span class="video-toggle__text" data-toggle-text>Reproducir video</span>
+
             </button>
+
         </article>
 
         <!--====IMAGEN 2====-->
         <article class="media-card">
+
             <!-- Reemplaza proyectos.jpg por el nombre de tu fotografía. -->
             <img
                 class="media-card__media media-card__image"
@@ -144,116 +204,258 @@
             <div class="media-card__content">
                 <p class="media-card__number">03 / PROYECTOS</p>
                 <h2 class="media-card__title">IDEAS QUE<br>INSPIRAN</h2>
-                <a class="media-card__link" href="#contacto">Ver Productos <span aria-hidden="true">↗</span></a>
+
+                <a class="media-card__link" href="#productos">
+                    Ver Productos <span aria-hidden="true">↗</span>
+                </a>
             </div>
+
         </article>
 
     </section>
 
-<!--SECCIÓN PARA SELECCIONAR LOS PRODUCTOS-->
+    <!--SECCIÓN PARA SELECCIONAR LOS PRODUCTOS-->
+    <div class="category-bar" role="tablist" aria-label="Categorías de productos">
 
-<div class="category-bar" role="tablist" aria-label="Categorías de productos">
+        <button class="category-pill is-active" type="button"
+            data-category="todos" role="tab" aria-selected="true">
 
-  <button class="category-pill is-active" type="button"
-    data-category="todos" role="tab" aria-selected="true">
-    <i class="fa-solid fa-border-all" aria-hidden="true"></i> Todos
-  </button>
+            <i class="fa-solid fa-border-all" aria-hidden="true"></i> Todos
 
-  <button class="category-pill" type="button"
-    data-category="sillas" role="tab" aria-selected="false">
-    <i class="fa-solid fa-chair" aria-hidden="true"></i> Sillas
-  </button>
+        </button>
 
-  <button class="category-pill" type="button"
-    data-category="mesas" role="tab" aria-selected="false">
-    <i class="fa-solid fa-table" aria-hidden="true"></i> Mesas
-  </button>
+        <button class="category-pill" type="button"
+            data-category="sillas" role="tab" aria-selected="false">
 
-  <button class="category-pill" type="button"
-    data-category="iluminacion" role="tab" aria-selected="false">
-    <i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Iluminación
-  </button>
+            <i class="fa-solid fa-chair" aria-hidden="true"></i> Sillas
 
-  <button class="category-pill" type="button"
-    data-category="especiales" role="tab" aria-selected="false">
-    <i class="fa-solid fa-shapes" aria-hidden="true"></i> Piezas especiales
-  </button>
+        </button>
 
-</div>
+        <button class="category-pill" type="button"
+            data-category="mesas" role="tab" aria-selected="false">
 
+            <i class="fa-solid fa-table" aria-hidden="true"></i> Mesas
 
-<!--Sección para el carrito de compras-->
+        </button>
 
+        <button class="category-pill" type="button"
+            data-category="iluminacion" role="tab" aria-selected="false">
 
-<!--Sección para las promociones, ofertas o noticias-->
-<section id="contacto" class="newsletter">
-      <div class="container newsletter-inner">
-        <div>
-          <h2>¡Explora lo extraordinario!</h2>
-          <p>Descubre nuevas colecciones, diseños exclusivos, promociones especiales e inspiración para tus espacios.</p>
+            <i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Iluminación
+
+        </button>
+
+        <button class="category-pill" type="button"
+            data-category="especiales" role="tab" aria-selected="false">
+
+            <i class="fa-solid fa-shapes" aria-hidden="true"></i> Piezas especiales
+
+        </button>
+
+    </div>
+
+    <!--Sección para mostrar los productos-->
+    <section class="productos" id="productos">
+
+        <h2>EXOTIC-WAY</h2>
+
+        <!-- Aquí JavaScript mostrará los 18 productos -->
+        <div class="productos-grid" id="productos-grid"></div>
+
+    </section>
+
+    <!--Sección para el carrito de compras-->
+
+    <!-- Fondo oscuro del carrito y panel lateral -->
+    <div class="cart-overlay" id="cart-overlay" hidden>
+
+        <!-- Panel lateral (drawer) del carrito de compras -->
+        <aside class="cart-drawer" id="cart-drawer"
+            role="dialog"
+            aria-label="Carrito de compras"
+            aria-hidden="true"
+            aria-modal="true">
+
+            <!-- Encabezado del carrito -->
+            <div class="cart-drawer-header">
+
+                <h3>Tu Pedido</h3>
+
+                <button class="cart-close" id="cart-close" type="button"
+                    aria-label="Cerrar carrito">
+
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+
+                </button>
+
+            </div>
+
+            <!-- Productos agregados al carrito -->
+            <div class="cart-items" id="cart-items">
+
+                <p class="cart-empty">
+                    Tu carrito está vacío. Agrega productos desde el menú.
+                </p>
+
+            </div>
+
+            <!-- Pie del carrito: total y botones -->
+            <div class="cart-drawer-footer">
+
+                <div class="cart-total-row">
+                    <span>Total</span>
+                    <strong id="cart-total">$0 MXN</strong>
+                </div>
+
+                <div class="cart-footer-actions">
+
+                    <button class="btn-secondary" id="cart-clear" type="button">
+                        Vaciar
+                    </button>
+
+                    <button class="btn-primary" id="cart-checkout" type="button">
+                        Finalizar pedido
+                    </button>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!--Sección para las promociones, ofertas o noticias-->
+    <section id="contacto" class="newsletter">
+
+        <div class="container newsletter-inner">
+
+            <div>
+                <h2>¡Explora lo extraordinario!</h2>
+
+                <p>
+                    Descubre nuevas colecciones, diseños exclusivos,
+                    promociones especiales e inspiración para tus espacios.
+                </p>
+            </div>
+
+            <form id="subscribeForm" class="subscribe-form" novalidate>
+
+                <input id="email" type="email"
+                    placeholder="Tu correo electrónico" required />
+
+                <button class="btn-promo" type="submit">
+                    Descubrir
+                </button>
+
+            </form>
+
+            <div id="formMessage" class="form-message" aria-live="polite"></div>
+
         </div>
-        <form id="subscribeForm" class="subscribe-form" novalidate>
-          <input id="email" type="email" placeholder="Tu correo electrónico" required />
-          <button class="btn-promo" type="submit">Descubrir</button>
-        </form>
-        <div id="formMessage" class="form-message"></div>
-      </div>
+
     </section>
 
 </main>
 
 <!--==================SECCIÓN FOOTER=======================-->
 <footer class="footer-Exotic-Way">
+
     <!--logo del footer-->
     <div class="container footer-grid">
+
         <!-- Logo -->
         <div class="footer-logo">
-            <img src="img/logo-exotic.png" alt="logo Exotic-Way" width="99" height="99"/>
+            <img src="img/logo-exotic.png"
+                alt="logo Exotic-Way"
+                width="99"
+                height="99"/>
         </div>
 
         <!-- Enlaces -->
         <div class="footer-links">
+
             <div class="footer-col">
                 <h4>IDEAS</h4>
+
                 <ul>
                     <li><a href="#">Concepto</a></li> <!--pendiente enlazar con mi menú pdf-->
-                    <li><a href="#galeria">Productos</a></li>
+                    <li><a href="#productos">Productos</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
                 <h4>Sucursales</h4>
+
                 <ul>
-                    <li><a href="https://maps.app.goo.gl/S8gD9JiKmgoSZ2UP6" target="_blank" rel="noopener noreferrer">Satélite</a></li>
+                    <li>
+                        <a href="https://maps.app.goo.gl/S8gD9JiKmgoSZ2UP6"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Satélite
+                        </a>
+                    </li>
+
                     <li><a href="#donar">Polanco</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
                 <h4>QUIÉNES SOMOS</h4>
+
                 <ul>
                     <li><a href="#nosotros">Nosotros</a></li>
                     <li><a href="#impacto">Historia</a></li>
                 </ul>
             </div>
+
         </div>
+
     </div>
 
     <!-- Redes sociales -->
     <div class="footer-social">
+
         <div class="container social-icons">
-            <a href="https://www.tiktok.com/@adddsoyyo?_r=1&_t=ZS-9BjFClJCQ1U" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-            <a href="https://www.instagram.com/addy.saaa?jplx=azJqbjIzbnJjYnlx" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.youtube.com/@adddsoyyo" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="https://www.linkedin.com/in/addy-montserrat-santana-aguilar-9b5489442/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://x.com/adddreamm?s=11&t=lg1M_DpUy5KCQwdHrvCGWg" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+
+            <a href="https://www.tiktok.com/@adddsoyyo?_r=1&_t=ZS-9BjFClJCQ1U"
+                aria-label="TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+
+            <a href="https://www.instagram.com/addy.saaa?jplx=azJqbjIzbnJjYnlx"
+                aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@adddsoyyo"
+                aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/addy-montserrat-santana-aguilar-9b5489442/"
+                aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+            <a href="https://x.com/adddreamm?s=11&t=lg1M_DpUy5KCQwdHrvCGWg"
+                aria-label="X (Twitter)">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
         </div>
+
     </div>
 
     <!--copyright de la página-->
     <div class="footer-bottom">
-        <div class="container">&copy; <span id="anio"></span> Derechos Reservados</div>
+
+        <div class="container">
+            &copy; <span id="anio"></span> Derechos Reservados
+        </div>
+
     </div>
+
 </footer>
 
 <!--Enlace el js de los iconos-->
@@ -261,5 +463,6 @@
 
 <!--Enlaces externos del js de mi página-->
 <script src="js/script.js"></script>
+
 </body>
 </html>
