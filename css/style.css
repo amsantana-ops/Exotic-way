@@ -7,7 +7,6 @@
 /*============================================*/
 
 /* Reset de los estilos*/
-
 * {
     margin: 0;
     padding: 0;
@@ -25,7 +24,6 @@ html {
     --deepcharcoal: #292329;
     --warmtaupe: #B49A7A;
     --mutednavy: #24405A;
-
     --page-gutter: clamp(16px, 4vw, 48px);
     --color-background: var(--ivory);
     --color-panel: var(--deepcharcoal);
@@ -34,7 +32,7 @@ html {
 /*ESTILOS PÁGINA PRINCIPAL*/
 body {
     margin: 0;
-    font-family: "Schibsted Grotesk", sans-serif; /*Darle estilo a la letra*/
+    font-family: "Schibsted Grotesk", sans-serif;
     color: var(--deepcharcoal);
     background: var(--ivory);
     overflow-x: hidden;
@@ -45,7 +43,7 @@ body {
     margin: 0 auto;
 }
 
-/*ENCABEZADO Y MENÚ DE NAVEGACIÓN*/
+/* ENCABEZADO Y MENÚ DE NAVEGACIÓN */
 .site-header {
     width: 100%;
     min-height: 84px;
@@ -65,15 +63,15 @@ body {
     gap: 1.5rem;
 }
 
-/*logo-IMAGEN */
+/* Logo */
 .logo-Exotic-Way {
     display: inline-flex;
     align-items: center;
-    flex-shrink: 0; /* Evita que el menú aplaste el logo */
+    flex-shrink: 0;
 }
 
 .logo-Exotic-Way img {
-    height: 95px;       /* Ajusta entre 40px y 60px según el diseño de tu logo */
+    height: 95px;
     width: auto;
     max-width: 200px;
     object-fit: contain;
@@ -100,14 +98,13 @@ body {
     color: var(--burgundy);
 }
 
-/*CONFIGURACIÓN CARRO DE COMPRAS */
+/* Carrito de compras */
 .header-carry {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-/* Botón principal del carrito */
 .cart-trigger {
     display: inline-flex;
     align-items: center;
@@ -123,7 +120,7 @@ body {
     font-weight: 700;
     font-size: 0.95rem;
     cursor: pointer;
-    transition: transform 250ms ease, background-color 250ms ease, border-color 250ms ease;
+    transition: transform 250ms ease, background-color 250ms ease;
 }
 
 .cart-trigger:hover,
@@ -147,7 +144,7 @@ body {
     justify-content: center;
 }
 
-/* Botón hamburguesa: se muestra solo en móvil. */
+/* Menú hamburguesa */
 .menu-toggle {
     width: 42px;
     height: 42px;
@@ -203,9 +200,7 @@ body {
     text-decoration: none;
 }
 
-/* PANEL LATERAL DEL CARRITO DE COMPRAS */
-
-/* Fondo oscuro detrás del carrito */
+/* PANEL LATERAL DEL CARRITO */
 .cart-overlay {
     position: fixed;
     inset: 0;
@@ -219,7 +214,6 @@ body {
     display: none;
 }
 
-/* Panel lateral del carrito */
 .cart-drawer {
     position: fixed;
     top: 0;
@@ -239,13 +233,11 @@ body {
     transition: transform 300ms ease, visibility 300ms ease;
 }
 
-/* Mostrar el panel al abrir el carrito */
 .cart-drawer.is-open {
     transform: translateX(0);
     visibility: visible;
 }
 
-/* Encabezado del carrito */
 .cart-drawer-header {
     display: flex;
     justify-content: space-between;
@@ -260,7 +252,6 @@ body {
     font-weight: 700;
 }
 
-/* Botón para cerrar el carrito */
 .cart-close {
     width: 38px;
     height: 38px;
@@ -279,7 +270,6 @@ body {
     color: var(--ivory);
 }
 
-/* Contenedor de productos del carrito */
 .cart-items {
     flex: 1;
     padding: 20px 0;
@@ -317,7 +307,6 @@ body {
     font-weight: 700;
 }
 
-/* Controles para cambiar cantidades */
 .cart-quantity {
     display: flex;
     align-items: center;
@@ -353,7 +342,6 @@ body {
     text-decoration: underline;
 }
 
-/* Mensaje cuando el carrito está vacío */
 .cart-empty {
     padding: 35px 0;
     text-align: center;
@@ -361,7 +349,6 @@ body {
     line-height: 1.6;
 }
 
-/* Pie del carrito */
 .cart-drawer-footer {
     padding-top: 18px;
     border-top: 1px solid rgba(180, 154, 122, 0.4);
@@ -380,7 +367,6 @@ body {
     color: var(--burgundy);
 }
 
-/* Botones del pie del carrito */
 .cart-footer-actions {
     display: flex;
     gap: 10px;
@@ -396,7 +382,7 @@ body {
     font-size: 0.85rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    transition: background-color 200ms ease, color 200ms ease;
 }
 
 .btn-secondary {
@@ -421,10 +407,7 @@ body {
     background: var(--deepcharcoal);
 }
 
-/*=======================SECCIÓN PRINCIPAL===============================*/
-
-/*Main- Intro */
-
+/* INTRODUCCIÓN PRINCIPAL */
 .intro {
     padding: clamp(48px, 8vh, 90px) var(--page-gutter) 38px;
     text-align: center;
@@ -459,7 +442,7 @@ body {
     line-height: 1.8;
 }
 
-/*Configuración del video y las dos imágenes en el hero*/
+/* GALERÍA: VIDEO E IMÁGENES */
 .gallery video,
 .gallery img {
     width: 100%;
@@ -472,13 +455,11 @@ body {
     width: 100%;
     padding: 0 var(--page-gutter);
     display: grid;
-    /* El panel de video es un poco más ancho que las dos imágenes. */
     grid-template-columns: 1.25fr 1fr 1fr;
     gap: 12px;
     align-items: stretch;
 }
 
-/* Cada tarjeta funciona como una ventana visual. */
 .media-card {
     min-width: 0;
     height: clamp(440px, 65vw, 690px);
@@ -488,7 +469,6 @@ body {
     background: var(--color-panel);
 }
 
-/* Imagen o video ocupan todo el espacio de la tarjeta. */
 .media-card__media {
     width: 100%;
     height: 100%;
@@ -497,7 +477,6 @@ body {
     display: block;
     object-fit: cover;
     object-position: center;
-    /* Estado inicial: desaturado y un poco oscuro. */
     filter: grayscale(100%) brightness(0.62) contrast(0.95);
     transform: scale(1.015);
     transition:
@@ -505,7 +484,6 @@ body {
         transform 1000ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Capa gris/negra encima de la fotografía para crear el aspecto cinematográfico. */
 .media-card__shade {
     position: absolute;
     inset: 0;
@@ -521,7 +499,6 @@ body {
     transition: opacity 600ms ease;
 }
 
-/* Texto y enlaces se sitúan por encima de la capa oscura. */
 .media-card__content {
     position: absolute;
     z-index: 2;
@@ -575,9 +552,7 @@ body {
     line-height: 0.8;
 }
 
-/* ---------------------------------------------------------
-  EFECTO HOVER: RECUPERAR COLOR Y ACERCAR LA IMAGEN
-   --------------------------------------------------------- */
+/* EFECTO HOVER */
 .media-card:hover .media-card__media,
 .media-card:focus-within .media-card__media,
 .media-card.is-playing .media-card__media {
@@ -596,57 +571,8 @@ body {
     transform: translateY(-5px);
 }
 
-/* =========================================================
-   BOTÓN DE REPRODUCCIÓN DEL VIDEO
-   ========================================================= */
-.video-toggle {
-    position: absolute;
-    z-index: 4;
-    top: 20px;
-    right: 20px;
-    min-height: 38px;
-    padding: 0 13px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 30px;
-    background: rgba(0, 0, 0, 0.35);
-    color: #ffffff;
-    display: none;
-    align-items: center;
-    gap: 9px;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    transition: background 200ms ease;
-}
 
-.video-toggle:hover,
-.video-toggle:focus-visible {
-    background: rgba(0, 0, 0, 0.75);
-}
-
-.video-toggle__icon {
-    font-size: 10px;
-}
-
-.video-toggle__text {
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-/* En equipos que no tienen hover, el botón se muestra siempre. */
-@media (hover: none), (pointer: coarse) {
-    .video-toggle {
-        display: inline-flex;
-    }
-}
-
-/* También se muestra al navegar con teclado. */
-.media-card:focus-within .video-toggle {
-    display: inline-flex;
-}
-
-/*Configuración de la barra para seleccionar los productos*/
+/* CATEGORÍAS */
 .category-bar {
     display: flex;
     align-items: center;
@@ -674,7 +600,7 @@ body {
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+    transition: background-color 200ms ease, color 200ms ease;
 }
 
 .category-pill:hover {
@@ -725,10 +651,10 @@ body {
     box-shadow: 0 12px 28px rgba(41, 35, 41, 0.12);
 }
 
-/* Imagen del producto */
 .producto-card__image {
     width: 100%;
     aspect-ratio: 1 / 1;
+    position: relative;
     overflow: hidden;
     background: var(--ivory);
 }
@@ -745,7 +671,6 @@ body {
     transform: scale(1.05);
 }
 
-/* Información del producto */
 .producto-card__info {
     padding: 1.25rem;
 }
@@ -772,7 +697,6 @@ body {
     line-height: 1.5;
 }
 
-/* Precio y botón para agregar al carrito */
 .producto-card__bottom {
     display: flex;
     justify-content: space-between;
@@ -806,7 +730,7 @@ body {
     border-color: var(--deepcharcoal);
 }
 
-/*---------Promociones, ofertas, noticias, etc--------*/
+/* NEWSLETTER */
 .newsletter {
     padding: 2rem 0;
     background: linear-gradient(
@@ -866,7 +790,7 @@ body {
     color: var(--burgundy);
 }
 
-/* === FOOTER === */
+/* FOOTER */
 .footer-Exotic-Way {
     background: var(--ivory);
     color: var(--deepcharcoal);
@@ -964,7 +888,7 @@ body {
     background-color: var(--deepcharcoal);
 }
 
-/* === RESPONSIVE === */
+/* RESPONSIVE */
 @media (max-width: 900px) {
     .productos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1075,4 +999,20 @@ body {
     .cart-footer-actions {
         flex-direction: column;
     }
+}
+
+/* ETIQUETAS DE LOS PRODUCTOS */
+.producto-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 7px 12px;
+    background: var(--burgundy);
+    color: var(--ivory);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 3px;
 }

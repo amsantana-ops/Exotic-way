@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
   // ==================================================
@@ -13,7 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
       etiqueta: "Mesas",
       descripcion: "Mesa escultórica con detalles esféricos y una estética ligera.",
       precio: 12500,
-      imagen: "img/balloon.jpg"
+      imagen: "img/balloon.jpg",
+      insignia: "BEST SELLER"
     },
     {
       id: 2,
@@ -22,7 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
       etiqueta: "Sillas",
       descripcion: "Silla de silueta orgánica que aporta movimiento al espacio.",
       precio: 8900,
-      imagen: "img/banana.jpg"
+      imagen: "img/banana.jpg",
+      insignia: "NEW"
     },
     {
       id: 3,
@@ -31,7 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
       etiqueta: "Sillas",
       descripcion: "Diseño atrevido con estructura metálica y formas envolventes.",
       precio: 10500,
-      imagen: "img/bzzz.jpg"
+      imagen: "img/bzzz.jpg",
+      insignia: "EXCLUSIVE"
     },
     {
       id: 4,
@@ -157,7 +159,8 @@ document.addEventListener("DOMContentLoaded", () => {
       etiqueta: "Piezas especiales",
       descripcion: "Pieza decorativa de inspiración retro con detalles de color.",
       precio: 14500,
-      imagen: "img/vintage.jpg"
+      imagen: "img/vintage.jpg",
+      insignia: "LIMITED EDITION"
     },
     {
       id: 18,
@@ -170,11 +173,28 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
+
+  //filtro para seleccionar los productos//
+
+
   // ==================================================
   // ELEMENTOS DEL DOM
   // ==================================================
 
   const productosGrid = document.getElementById("productos-grid");
+
+  // ==================================================
+  // CONFIGURACIÓN DE LA CUADRÍCULA DE PRODUCTOS
+  // ==================================================
+
+  if (productosGrid) {
+    productosGrid.style.width = "min(1100px, calc(100% - 2rem))";
+    productosGrid.style.margin = "0 auto 4rem";
+    productosGrid.style.display = "grid";
+    productosGrid.style.gridTemplateColumns = "repeat(auto-fill, minmax(250px, 1fr))";
+    productosGrid.style.gap = "1.5rem";
+  }
+
   const categoryButtons = document.querySelectorAll("[data-category]");
 
   const cartTrigger = document.getElementById("cart-trigger");
@@ -193,6 +213,47 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   let carrito = [];
+
+
+  // ==================================================
+  // VIDEO PRINCIPAL: REPRODUCCIÓN AL PASAR EL CURSOR
+  // ==================================================
+
+  const videoCards = document.querySelectorAll("[data-video-card]");
+
+  videoCards.forEach(card => {
+
+    const video = card.querySelector("[data-hover-video]");
+
+    if (!video) return;
+
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    // Reproducir al pasar el cursor.
+    card.addEventListener("mouseenter", async () => {
+
+      try {
+        await video.play();
+        card.classList.add("is-playing");
+      } catch (error) {
+        console.warn("No se pudo reproducir el video:", error);
+      }
+
+    });
+
+    // Pausar al retirar el cursor.
+    card.addEventListener("mouseleave", () => {
+
+      video.pause();
+      video.currentTime = 0;
+      card.classList.remove("is-playing");
+
+    });
+
+  });
+
 
   // ==================================================
   // MOSTRAR PRODUCTOS
@@ -215,6 +276,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       tarjeta.innerHTML = `
         <div class="producto-card__image">
+
+          ${producto.insignia ? `
+            <span class="producto-badge">
+              ${producto.insignia}
+            </span>
+          ` : ""}
+
           <img
             src="${producto.imagen}"
             alt="${producto.nombre}"
@@ -255,6 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+
   // ==================================================
   // FILTROS DE CATEGORÍAS
   // ==================================================
@@ -266,16 +335,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const categoria = button.dataset.category;
 
       categoryButtons.forEach(btn => {
-        btn.classList.remove("active");
-        btn.setAttribute("aria-pressed", "false");
+        btn.classList.remove("is-active");
+        btn.setAttribute("aria-selected", "false");
       });
 
-      button.classList.add("active");
-      button.setAttribute("aria-pressed", "true");
+      button.classList.add("is-active");
+      button.setAttribute("aria-selected", "true");
 
       mostrarProductos(categoria);
     });
   });
+
 
   // ==================================================
   // ABRIR Y CERRAR CARRITO
@@ -289,6 +359,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     requestAnimationFrame(() => {
       cartOverlay.classList.add("is-open");
+      cartDrawer?.classList.add("is-open");
     });
 
     cartDrawer?.setAttribute("aria-hidden", "false");
@@ -304,6 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!cartOverlay) return;
 
     cartOverlay.classList.remove("is-open");
+    cartDrawer?.classList.remove("is-open");
 
     cartDrawer?.setAttribute("aria-hidden", "true");
     cartTrigger?.setAttribute("aria-expanded", "false");
@@ -311,7 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = "";
 
     window.setTimeout(() => {
-      if (!cartOverlay.classList.contains("is-open")) {
+      if (!cartDrawer?.classList.contains("is-open")) {
         cartOverlay.hidden = true;
       }
     }, 300);
@@ -327,6 +399,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cerrarCarrito();
     }
   });
+
 
   // ==================================================
   // AGREGAR PRODUCTOS AL CARRITO
@@ -353,7 +426,6 @@ document.addEventListener("DOMContentLoaded", () => {
     abrirCarrito();
   }
 
-  // Detectar clic en los botones de agregar
   productosGrid?.addEventListener("click", event => {
 
     const boton = event.target.closest("[data-add-to-cart]");
@@ -364,6 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     agregarAlCarrito(id);
   });
+
 
   // ==================================================
   // ACTUALIZAR CONTENIDO DEL CARRITO
@@ -447,6 +520,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
   // ==================================================
   // MODIFICAR CANTIDADES Y ELIMINAR PRODUCTOS
   // ==================================================
@@ -483,6 +557,7 @@ document.addEventListener("DOMContentLoaded", () => {
     actualizarCarrito();
   });
 
+
   // ==================================================
   // VACIAR CARRITO
   // ==================================================
@@ -493,6 +568,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     actualizarCarrito();
   });
+
 
   // ==================================================
   // FINALIZAR PEDIDO
@@ -519,6 +595,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 
+
   // ==================================================
   // MENÚ PARA DISPOSITIVOS MÓVILES
   // ==================================================
@@ -531,6 +608,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const abierto = menuToggle.getAttribute("aria-expanded") === "true";
 
     menuToggle.setAttribute("aria-expanded", String(!abierto));
+    menuToggle.classList.toggle("is-open", !abierto);
 
     if (mobileNav) {
       mobileNav.hidden = abierto;
@@ -542,8 +620,10 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", () => {
       mobileNav.hidden = true;
       menuToggle?.setAttribute("aria-expanded", "false");
+      menuToggle?.classList.remove("is-open");
     });
   });
+
 
   // ==================================================
   // CERRAR CON LA TECLA ESCAPE
@@ -560,9 +640,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (mobileNav && !mobileNav.hidden) {
         mobileNav.hidden = true;
         menuToggle?.setAttribute("aria-expanded", "false");
+        menuToggle?.classList.remove("is-open");
       }
     }
   });
+
 
   // ==================================================
   // FORMULARIO DEL NEWSLETTER
@@ -587,6 +669,7 @@ document.addEventListener("DOMContentLoaded", () => {
     subscribeForm.reset();
   });
 
+
   // ==================================================
   // AÑO AUTOMÁTICO DEL FOOTER
   // ==================================================
@@ -596,6 +679,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (anio) {
     anio.textContent = new Date().getFullYear();
   }
+
 
   // ==================================================
   // INICIAR CATÁLOGO Y CARRITO
